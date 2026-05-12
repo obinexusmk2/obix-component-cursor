@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OBIX Cursor Test</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #001427;
+      color: #ffeaae;
+      font-family: system-ui;
+    }
+  </style>
+</head>
+<body>
+  <h1>OBIX Cursor Component</h1>
+  <p>Try hovering to see the cursor in action.</p>
+
+  <script type="module">
+    import { OBIXCursor } from './dist/obix-component-cursor.esm.js';
+
+    // Test basic cursor
+    const cursorDefault = new OBIXCursor({
+      variant: 'default',
+      trackingMode: '2d'
+    });
+    cursorDefault.init();
+
+    // Test crosshair variant
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '1') {
+        cursorDefault.destroy();
+        const cursorCrosshair = new OBIXCursor({
+          variant: 'crosshair',
+          trackingMode: '2d'
+        });
+        cursorCrosshair.init();
+      }
+      if (e.key === '2') {
+        cursorDefault.destroy();
+        const cursorTargeting = new OBIXCursor({
+          variant: 'targeting',
+          trackingMode: '2d'
+        });
+        cursorTargeting.init();
+      }
+    });
+
+    console.log('Press 1 for crosshair, 2 for targeting');
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "@obinexusltd/obix-component-cursor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "OBIX Cursor Component - Avatar-layer targeting with holographic 4D coordinate tracking",
+  "main": "dist/obix-component-cursor.js",
+  "module": "src/Cursor.js",
+  "exports": {
+    ".": {
+      "import": "./src/Cursor.js",
+      "require": "./dist/obix-component-cursor.js"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c rollup.config.js",
+    "test": "jest",
+    "test:a11y": "jest --testPathPattern=a11y",
+    "dev": "rollup -c rollup.config.js --watch"
+  },
+  "peerDependencies": {
+    "@obinexusltd/obix-core": "^0.1.0",
+    "@obinexusltd/obix-holo-core": "^0.1.0"
+  },
+  "devDependencies": {
+    "rollup": "^3.0.0",
+    "@rollup/plugin-node-resolve": "^15.0.0"
+  }
+}
